@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="rosaya_models">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="kanan">
+        <link name="R_Link"/>
+        <link name="R_Link1"/>
+        <link name="R_Link2"/>
+        <link name="R_Link3"/>
+        <link name="R_Link4"/>
+        <link name="R_Link5"/>
+        <joint name="Joint4"/>
+        <joint name="Joint6"/>
+        <joint name="Joint8"/>
+        <joint name="Joint10"/>
+        <joint name="Joint12"/>
+        <joint name="Joint14"/>
+    </group>
+    <group name="kiri">
+        <link name="L_Link"/>
+        <link name="L_Link1"/>
+        <link name="L_Link2"/>
+        <link name="L_Link3"/>
+        <link name="L_Link4"/>
+        <link name="L_Link5"/>
+        <joint name="Joint3"/>
+        <joint name="Joint5"/>
+        <joint name="Joint7"/>
+        <joint name="Joint9"/>
+        <joint name="Joint11"/>
+        <joint name="Joint13"/>
+    </group>
+    <group name="badan">
+        <link name="Link1"/>
+        <link name="Link2"/>
+        <link name="Link3"/>
+        <joint name="base_link"/>
+        <joint name="Joint1"/>
+        <joint name="Joint2"/>
+        <group name="kanan"/>
+        <group name="kiri"/>
+    </group>
+    <group name="fullkiri">
+        <joint name="base_link"/>
+        <joint name="Joint1"/>
+        <joint name="Joint2"/>
+        <joint name="Joint3"/>
+        <joint name="Joint5"/>
+        <joint name="Joint7"/>
+        <joint name="Joint9"/>
+        <joint name="Joint11"/>
+        <joint name="Joint13"/>
+    </group>
+    <group name="fullkanan">
+        <joint name="base_link"/>
+        <joint name="Joint1"/>
+        <joint name="Joint2"/>
+        <joint name="Joint4"/>
+        <joint name="Joint6"/>
+        <joint name="Joint8"/>
+        <joint name="Joint10"/>
+        <joint name="Joint12"/>
+        <joint name="Joint14"/>
+    </group>
+    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+    <group_state name="berdiri" group="kanan">
+        <joint name="Joint10" value="0"/>
+        <joint name="Joint12" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint8" value="0"/>
+    </group_state>
+    <group_state name="berdiri" group="kiri">
+        <joint name="Joint11" value="0"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint7" value="0"/>
+        <joint name="Joint9" value="0"/>
+    </group_state>
+    <group_state name="berdiri" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0"/>
+        <joint name="Joint11" value="0"/>
+        <joint name="Joint12" value="0"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint7" value="0"/>
+        <joint name="Joint8" value="0"/>
+        <joint name="Joint9" value="0"/>
+    </group_state>
+    <group_state name="berdiri_Stabil" group="badan">
+        <joint name="Joint1" value="-0"/>
+        <joint name="Joint10" value="0.47"/>
+        <joint name="Joint11" value="-0.24"/>
+        <joint name="Joint12" value="0.22"/>
+        <joint name="Joint13" value="0.017"/>
+        <joint name="Joint14" value="-0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="-0"/>
+        <joint name="Joint6" value="-0"/>
+        <joint name="Joint7" value="0.21"/>
+        <joint name="Joint8" value="-0.21"/>
+        <joint name="Joint9" value="-0.47"/>
+    </group_state>
+    <group_state name="tes1_kanan" group="badan">
+        <joint name="Joint1" value="0.270"/>
+        <joint name="Joint10" value="0.862"/>
+        <joint name="Joint11" value="-0.704"/>
+        <joint name="Joint12" value="0.614"/>
+        <joint name="Joint13" value="0.270"/>
+        <joint name="Joint14" value="0.302"/>
+        <joint name="Joint2" value="0.000"/>
+        <joint name="Joint3" value="-0.008"/>
+        <joint name="Joint4" value="-0.005"/>
+        <joint name="Joint5" value="0.164"/>
+        <joint name="Joint6" value="0.170"/>
+        <joint name="Joint7" value="0.270"/>
+        <joint name="Joint8" value="-0.209"/>
+        <joint name="Joint9" value="-0.971"/>
+    </group_state>
+    <group_state name="tes2_kanan" group="badan">
+        <joint name="Joint1" value="0.097"/>
+        <joint name="Joint10" value="1.646"/>
+        <joint name="Joint11" value="-0.678"/>
+        <joint name="Joint12" value="0.888"/>
+        <joint name="Joint13" value="0.296"/>
+        <joint name="Joint14" value="0.163"/>
+        <joint name="Joint2" value="-0.348"/>
+        <joint name="Joint3" value="0.347"/>
+        <joint name="Joint4" value="0.345"/>
+        <joint name="Joint5" value="0.166"/>
+        <joint name="Joint6" value="0.233"/>
+        <joint name="Joint7" value="0.172"/>
+        <joint name="Joint8" value="-0.724"/>
+        <joint name="Joint9" value="-0.890"/>
+    </group_state>
+    <group_state name="tes3_kanan" group="badan">
+        <joint name="Joint1" value="0.095"/>
+        <joint name="Joint10" value="0.807"/>
+        <joint name="Joint11" value="-0.678"/>
+        <joint name="Joint12" value="0.419"/>
+        <joint name="Joint13" value="0.299"/>
+        <joint name="Joint14" value="0.324"/>
+        <joint name="Joint2" value="-0.348"/>
+        <joint name="Joint3" value="0.356"/>
+        <joint name="Joint4" value="0.345"/>
+        <joint name="Joint5" value="0.160"/>
+        <joint name="Joint6" value="0.207"/>
+        <joint name="Joint7" value="0.172"/>
+        <joint name="Joint8" value="-0.354"/>
+        <joint name="Joint9" value="-0.890"/>
+    </group_state>
+    <group_state name="tes_lurus_new" group="badan">
+        <joint name="Joint1" value="-0.002"/>
+        <joint name="Joint10" value="1.365"/>
+        <joint name="Joint11" value="-0.908"/>
+        <joint name="Joint12" value="0.701"/>
+        <joint name="Joint13" value="-0.008"/>
+        <joint name="Joint14" value="-0.008"/>
+        <joint name="Joint2" value="-0.348"/>
+        <joint name="Joint3" value="0.357"/>
+        <joint name="Joint4" value="0.353"/>
+        <joint name="Joint5" value="0.006"/>
+        <joint name="Joint6" value="0.002"/>
+        <joint name="Joint7" value="0.324"/>
+        <joint name="Joint8" value="-0.594"/>
+        <joint name="Joint9" value="-1.318"/>
+    </group_state>
+    <group_state name="tes1_kiri" group="badan">
+        <joint name="Joint1" value="-0.273"/>
+        <joint name="Joint10" value="0.857"/>
+        <joint name="Joint11" value="-0.454"/>
+        <joint name="Joint12" value="0.453"/>
+        <joint name="Joint13" value="-0.295"/>
+        <joint name="Joint14" value="-0.253"/>
+        <joint name="Joint2" value="-0.350"/>
+        <joint name="Joint3" value="0.327"/>
+        <joint name="Joint4" value="0.354"/>
+        <joint name="Joint5" value="-0.169"/>
+        <joint name="Joint6" value="-0.098"/>
+        <joint name="Joint7" value="0.158"/>
+        <joint name="Joint8" value="-0.376"/>
+        <joint name="Joint9" value="-0.678"/>
+    </group_state>
+    <group_state name="tes2_kiri" group="badan">
+        <joint name="Joint1" value="-0.106"/>
+        <joint name="Joint10" value="0.884"/>
+        <joint name="Joint11" value="-0.649"/>
+        <joint name="Joint12" value="0.658"/>
+        <joint name="Joint13" value="-0.164"/>
+        <joint name="Joint14" value="-0.247"/>
+        <joint name="Joint2" value="0.345"/>
+        <joint name="Joint3" value="-0.348"/>
+        <joint name="Joint4" value="-0.347"/>
+        <joint name="Joint5" value="-0.225"/>
+        <joint name="Joint6" value="-0.110"/>
+        <joint name="Joint7" value="0.535"/>
+        <joint name="Joint8" value="-0.173"/>
+        <joint name="Joint9" value="-1.200"/>
+    </group_state>
+    <group_state name="tes3_kiri" group="badan">
+        <joint name="Joint1" value="-0.100"/>
+        <joint name="Joint10" value="0.882"/>
+        <joint name="Joint11" value="-0.552"/>
+        <joint name="Joint12" value="0.658"/>
+        <joint name="Joint13" value="-0.313"/>
+        <joint name="Joint14" value="-0.256"/>
+        <joint name="Joint2" value="0.345"/>
+        <joint name="Joint3" value="-0.354"/>
+        <joint name="Joint4" value="-0.347"/>
+        <joint name="Joint5" value="-0.218"/>
+        <joint name="Joint6" value="-0.104"/>
+        <joint name="Joint7" value="0.235"/>
+        <joint name="Joint8" value="-0.172"/>
+        <joint name="Joint9" value="-0.844"/>
+    </group_state>
+    <group_state name="tes_lurus2_new" group="badan">
+        <joint name="Joint1" value="-0.009"/>
+        <joint name="Joint10" value="1.335"/>
+        <joint name="Joint11" value="-0.916"/>
+        <joint name="Joint12" value="0.996"/>
+        <joint name="Joint13" value="-0.006"/>
+        <joint name="Joint14" value="-0.008"/>
+        <joint name="Joint2" value="0.345"/>
+        <joint name="Joint3" value="-0.356"/>
+        <joint name="Joint4" value="-0.348"/>
+        <joint name="Joint5" value="0.003"/>
+        <joint name="Joint6" value="0.000"/>
+        <joint name="Joint7" value="0.428"/>
+        <joint name="Joint8" value="-0.327"/>
+        <joint name="Joint9" value="-1.328"/>
+    </group_state>
+    <group_state name="tes4_kanan" group="badan">
+        <joint name="Joint1" value="0.095"/>
+        <joint name="Joint10" value="0.683"/>
+        <joint name="Joint11" value="-0.462"/>
+        <joint name="Joint12" value="0.448"/>
+        <joint name="Joint13" value="0.267"/>
+        <joint name="Joint14" value="0.301"/>
+        <joint name="Joint2" value="0.347"/>
+        <joint name="Joint3" value="-0.351"/>
+        <joint name="Joint4" value="-0.334"/>
+        <joint name="Joint5" value="0.097"/>
+        <joint name="Joint6" value="0.166"/>
+        <joint name="Joint7" value="0.373"/>
+        <joint name="Joint8" value="-0.166"/>
+        <joint name="Joint9" value="-0.871"/>
+    </group_state>
+    <group_state name="tes5_kanan" group="badan">
+        <joint name="Joint1" value="0.198"/>
+        <joint name="Joint10" value="1.198"/>
+        <joint name="Joint11" value="-0.660"/>
+        <joint name="Joint12" value="0.647"/>
+        <joint name="Joint13" value="0.264"/>
+        <joint name="Joint14" value="0.163"/>
+        <joint name="Joint2" value="-0.350"/>
+        <joint name="Joint3" value="0.344"/>
+        <joint name="Joint4" value="0.354"/>
+        <joint name="Joint5" value="0.104"/>
+        <joint name="Joint6" value="0.222"/>
+        <joint name="Joint7" value="0.172"/>
+        <joint name="Joint8" value="-0.534"/>
+        <joint name="Joint9" value="-0.894"/>
+    </group_state>
+    <group_state name="tes6_kanan" group="badan">
+        <joint name="Joint1" value="0.199"/>
+        <joint name="Joint10" value="0.699"/>
+        <joint name="Joint11" value="-0.661"/>
+        <joint name="Joint12" value="0.373"/>
+        <joint name="Joint13" value="0.265"/>
+        <joint name="Joint14" value="0.347"/>
+        <joint name="Joint2" value="-0.350"/>
+        <joint name="Joint3" value="0.345"/>
+        <joint name="Joint4" value="0.348"/>
+        <joint name="Joint5" value="0.104"/>
+        <joint name="Joint6" value="0.206"/>
+        <joint name="Joint7" value="0.170"/>
+        <joint name="Joint8" value="-0.302"/>
+        <joint name="Joint9" value="-0.893"/>
+    </group_state>
+    <group_state name="tes_lurus3_new" group="badan">
+        <joint name="Joint1" value="0.201"/>
+        <joint name="Joint10" value="1.493"/>
+        <joint name="Joint11" value="-1.032"/>
+        <joint name="Joint12" value="0.805"/>
+        <joint name="Joint13" value="-0.008"/>
+        <joint name="Joint14" value="-0.002"/>
+        <joint name="Joint2" value="-0.350"/>
+        <joint name="Joint3" value="0.345"/>
+        <joint name="Joint4" value="0.342"/>
+        <joint name="Joint5" value="0.003"/>
+        <joint name="Joint6" value="0.002"/>
+        <joint name="Joint7" value="0.359"/>
+        <joint name="Joint8" value="-0.658"/>
+        <joint name="Joint9" value="-1.414"/>
+    </group_state>
+    <group_state name="tes4_kiri" group="badan">
+        <joint name="Joint1" value="0.181"/>
+        <joint name="Joint10" value="0.871"/>
+        <joint name="Joint11" value="-0.456"/>
+        <joint name="Joint12" value="0.454"/>
+        <joint name="Joint13" value="-0.299"/>
+        <joint name="Joint14" value="-0.267"/>
+        <joint name="Joint2" value="-0.350"/>
+        <joint name="Joint3" value="0.330"/>
+        <joint name="Joint4" value="0.357"/>
+        <joint name="Joint5" value="-0.167"/>
+        <joint name="Joint6" value="-0.097"/>
+        <joint name="Joint7" value="0.156"/>
+        <joint name="Joint8" value="-0.377"/>
+        <joint name="Joint9" value="-0.686"/>
+    </group_state>
+    <group_state name="tes5_kiri" group="badan">
+        <joint name="Joint1" value="0.173"/>
+        <joint name="Joint10" value="0.884"/>
+        <joint name="Joint11" value="-0.649"/>
+        <joint name="Joint12" value="0.664"/>
+        <joint name="Joint13" value="-0.164"/>
+        <joint name="Joint14" value="-0.258"/>
+        <joint name="Joint2" value="0.347"/>
+        <joint name="Joint3" value="-0.350"/>
+        <joint name="Joint4" value="-0.347"/>
+        <joint name="Joint5" value="-0.225"/>
+        <joint name="Joint6" value="-0.112"/>
+        <joint name="Joint7" value="0.532"/>
+        <joint name="Joint8" value="-0.173"/>
+        <joint name="Joint9" value="-1.200"/>
+    </group_state>
+    <group_state name="tes6_kiri" group="badan">
+        <joint name="Joint1" value="0.175"/>
+        <joint name="Joint10" value="0.884"/>
+        <joint name="Joint11" value="-0.422"/>
+        <joint name="Joint12" value="0.664"/>
+        <joint name="Joint13" value="-0.308"/>
+        <joint name="Joint14" value="-0.256"/>
+        <joint name="Joint2" value="0.347"/>
+        <joint name="Joint3" value="-0.354"/>
+        <joint name="Joint4" value="-0.348"/>
+        <joint name="Joint5" value="-0.218"/>
+        <joint name="Joint6" value="-0.112"/>
+        <joint name="Joint7" value="0.368"/>
+        <joint name="Joint8" value="-0.173"/>
+        <joint name="Joint9" value="-0.856"/>
+    </group_state>
+    <group_state name="tes_lurus4_new" group="badan">
+        <joint name="Joint1" value="0.184"/>
+        <joint name="Joint10" value="1.333"/>
+        <joint name="Joint11" value="-0.772"/>
+        <joint name="Joint12" value="0.997"/>
+        <joint name="Joint13" value="-0.005"/>
+        <joint name="Joint14" value="-0.003"/>
+        <joint name="Joint2" value="0.347"/>
+        <joint name="Joint3" value="-0.359"/>
+        <joint name="Joint4" value="-0.353"/>
+        <joint name="Joint5" value="0.003"/>
+        <joint name="Joint6" value="0.000"/>
+        <joint name="Joint7" value="0.597"/>
+        <joint name="Joint8" value="-0.327"/>
+        <joint name="Joint9" value="-1.378"/>
+    </group_state>
+    <group_state name="Beatbox_Ready" group="badan">
+        <joint name="Joint1" value="0.0"/>
+        <joint name="Joint10" value="0.70"/>
+        <joint name="Joint11" value="-0.40"/>
+        <joint name="Joint12" value="0.40"/>
+        <joint name="Joint13" value="0.05"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.35"/>
+        <joint name="Joint8" value="-0.35"/>
+        <joint name="Joint9" value="-0.70"/>
+    </group_state>
+
+    <group_state name="Down_Bounce" group="badan">
+        <joint name="Joint1" value="0.0"/>
+        <joint name="Joint10" value="1.10"/>
+        <joint name="Joint11" value="-0.70"/>
+        <joint name="Joint12" value="0.60"/>
+        <joint name="Joint13" value="0.05"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.45"/>
+        <joint name="Joint8" value="-0.45"/>
+        <joint name="Joint9" value="-1.10"/>
+    </group_state>
+
+    <group_state name="Up_Bounce" group="badan">
+        <joint name="Joint1" value="0.0"/>
+        <joint name="Joint10" value="0.50"/>
+        <joint name="Joint11" value="-0.25"/>
+        <joint name="Joint12" value="0.30"/>
+        <joint name="Joint13" value="0.05"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.25"/>
+        <joint name="Joint8" value="-0.25"/>
+        <joint name="Joint9" value="-0.50"/>
+    </group_state>
+
+    <group_state name="Right_Heel_Tap" group="badan">
+        <joint name="Joint1" value="0.05"/>
+        <joint name="Joint10" value="1.00"/>
+        <joint name="Joint11" value="-0.65"/>
+        <joint name="Joint12" value="0.55"/>
+        <joint name="Joint13" value="0.0"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.20"/>
+        <joint name="Joint8" value="-0.15"/>
+        <joint name="Joint9" value="-0.50"/>
+    </group_state>
+
+    <group_state name="Left_Heel_Tap" group="badan">
+        <joint name="Joint1" value="-0.05"/>
+        <joint name="Joint10" value="0.50"/>
+        <joint name="Joint11" value="-0.15"/>
+        <joint name="Joint12" value="0.20"/>
+        <joint name="Joint13" value="0.0"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.55"/>
+        <joint name="Joint8" value="-0.65"/>
+        <joint name="Joint9" value="-1.00"/>
+    </group_state>
+
+    <group_state name="Lean_Right" group="badan">
+        <joint name="Joint1" value="0.25"/>
+        <joint name="Joint10" value="0.80"/>
+        <joint name="Joint11" value="-0.50"/>
+        <joint name="Joint12" value="0.50"/>
+        <joint name="Joint13" value="0.20"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.40"/>
+        <joint name="Joint8" value="-0.40"/>
+        <joint name="Joint9" value="-0.80"/>
+    </group_state>
+
+    <group_state name="Lean_Left" group="badan">
+        <joint name="Joint1" value="-0.25"/>
+        <joint name="Joint10" value="0.80"/>
+        <joint name="Joint11" value="-0.50"/>
+        <joint name="Joint12" value="0.50"/>
+        <joint name="Joint13" value="-0.20"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.40"/>
+        <joint name="Joint8" value="-0.40"/>
+        <joint name="Joint9" value="-0.80"/>
+    </group_state>
+
+    <group_state name="Wide_Drop" group="badan">
+        <joint name="Joint1" value="0.0"/>
+        <joint name="Joint10" value="1.20"/>
+        <joint name="Joint11" value="-0.80"/>
+        <joint name="Joint12" value="0.70"/>
+        <joint name="Joint13" value="0.20"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="-0.20"/>
+        <joint name="Joint7" value="0.50"/>
+        <joint name="Joint8" value="-0.50"/>
+        <joint name="Joint9" value="-1.20"/>
+    </group_state>
+    <group_state name="Lift_Right" group="badan">
+        <joint name="Joint1" value="0.05"/>
+        <joint name="Joint10" value="0.60"/>
+        <joint name="Joint11" value="-0.30"/>
+        <joint name="Joint12" value="0.30"/>
+        <joint name="Joint13" value="0.0"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.60"/>
+        <joint name="Joint8" value="-0.90"/>
+        <joint name="Joint9" value="-0.20"/>
+    </group_state>
+
+    <group_state name="Plant_Right" group="badan">
+        <joint name="Joint1" value="0.0"/>
+        <joint name="Joint10" value="0.85"/>
+        <joint name="Joint11" value="-0.55"/>
+        <joint name="Joint12" value="0.45"/>
+        <joint name="Joint13" value="0.0"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.35"/>
+        <joint name="Joint8" value="-0.35"/>
+        <joint name="Joint9" value="-0.75"/>
+    </group_state>
+
+    <group_state name="Lift_Left" group="badan">
+        <joint name="Joint1" value="-0.05"/>
+        <joint name="Joint10" value="0.60"/>
+        <joint name="Joint11" value="-0.90"/>
+        <joint name="Joint12" value="-0.20"/>
+        <joint name="Joint13" value="0.0"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.60"/>
+        <joint name="Joint8" value="-0.30"/>
+        <joint name="Joint9" value="0.30"/>
+    </group_state>
+
+    <group_state name="Plant_Left" group="badan">
+        <joint name="Joint1" value="0.0"/>
+        <joint name="Joint10" value="0.75"/>
+        <joint name="Joint11" value="-0.35"/>
+        <joint name="Joint12" value="0.35"/>
+        <joint name="Joint13" value="0.0"/>
+        <joint name="Joint14" value="0.0"/>
+        <joint name="Joint2" value="0.0"/>
+        <joint name="Joint3" value="0.0"/>
+        <joint name="Joint4" value="0.0"/>
+        <joint name="Joint5" value="0.0"/>
+        <joint name="Joint6" value="0.0"/>
+        <joint name="Joint7" value="0.45"/>
+        <joint name="Joint8" value="-0.55"/>
+        <joint name="Joint9" value="-0.85"/>
+    </group_state>
+    <group_state name="Angkat_kanan" group="badan">
+        <joint name="Joint1" value="-0.446"/>
+        <joint name="Joint10" value="1.248"/>
+        <joint name="Joint11" value="0.000"/>
+        <joint name="Joint12" value="0.217"/>
+        <joint name="Joint13" value="0.306"/>
+        <joint name="Joint14" value="0.246"/>
+        <joint name="Joint2" value="0.000"/>
+        <joint name="Joint3" value="0.000"/>
+        <joint name="Joint4" value="0.000"/>
+        <joint name="Joint5" value="-0.114"/>
+        <joint name="Joint6" value="0.066"/>
+        <joint name="Joint7" value="0.321"/>
+        <joint name="Joint8" value="-1.110"/>
+        <joint name="Joint9" value="-0.290"/>
+    </group_state>
+    <group_state name="Napak_kanan" group="badan">
+        <joint name="Joint1" value="-0.417"/>
+        <joint name="Joint10" value="0.617"/>
+        <joint name="Joint11" value="-0.641"/>
+        <joint name="Joint12" value="-0.071"/>
+        <joint name="Joint13" value="0.262"/>
+        <joint name="Joint14" value="0.400"/>
+        <joint name="Joint2" value="0.002"/>
+        <joint name="Joint3" value="0.005"/>
+        <joint name="Joint4" value="-0.005"/>
+        <joint name="Joint5" value="-0.107"/>
+        <joint name="Joint6" value="0.057"/>
+        <joint name="Joint7" value="0.756"/>
+        <joint name="Joint8" value="-0.773"/>
+        <joint name="Joint9" value="-1.388"/>
+    </group_state>
+    <group_state name="Angkat_kiri" group="badan">
+        <joint name="Joint1" value="0.185"/>
+        <joint name="Joint10" value="0.002"/>
+        <joint name="Joint11" value="0.000"/>
+        <joint name="Joint12" value="0.001"/>
+        <joint name="Joint13" value="0.000"/>
+        <joint name="Joint14" value="-0.273"/>
+        <joint name="Joint2" value="0.002"/>
+        <joint name="Joint3" value="0.001"/>
+        <joint name="Joint4" value="0.000"/>
+        <joint name="Joint5" value="-0.135"/>
+        <joint name="Joint6" value="-0.074"/>
+        <joint name="Joint7" value="1.022"/>
+        <joint name="Joint8" value="0.000"/>
+        <joint name="Joint9" value="-0.969"/>
+    </group_state>
+    <group_state name="Napak_kiri" group="badan">
+        <joint name="Joint1" value="0.185"/>
+        <joint name="Joint10" value="0.676"/>
+        <joint name="Joint11" value="0.000"/>
+        <joint name="Joint12" value="0.679"/>
+        <joint name="Joint13" value="-0.334"/>
+        <joint name="Joint14" value="-0.274"/>
+        <joint name="Joint2" value="0.000"/>
+        <joint name="Joint3" value="0.000"/>
+        <joint name="Joint4" value="0.000"/>
+        <joint name="Joint5" value="-0.135"/>
+        <joint name="Joint6" value="-0.074"/>
+        <joint name="Joint7" value="0.321"/>
+        <joint name="Joint8" value="0.000"/>
+        <joint name="Joint9" value="-0.290"/>
+    </group_state>
+    <group_state name="Serong_Kiri" group="badan">
+        <joint name="Joint1" value="0.21"/>
+        <joint name="Joint10" value="0.98"/>
+        <joint name="Joint11" value="-0.61"/>
+        <joint name="Joint12" value="0.7"/>
+        <joint name="Joint13" value="-0.29"/>
+        <joint name="Joint14" value="-0.28"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="-0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="-0.17"/>
+        <joint name="Joint6" value="-0.15"/>
+        <joint name="Joint7" value="0.21"/>
+        <joint name="Joint8" value="-0.28"/>
+        <joint name="Joint9" value="-0.85"/>
+    </group_state>
+    <group_state name="Kiri_Turun" group="badan">
+        <joint name="Joint1" value="-0.017"/>
+        <joint name="Joint10" value="0.89"/>
+        <joint name="Joint11" value="-0.47"/>
+        <joint name="Joint12" value="0.70"/>
+        <joint name="Joint13" value="-0.29"/>
+        <joint name="Joint14" value="-0.26"/>
+        <joint name="Joint2" value="0.35"/>
+        <joint name="Joint3" value="-0.35"/>
+        <joint name="Joint4" value="-0.35"/>
+        <joint name="Joint5" value="-0.21"/>
+        <joint name="Joint6" value="-0.17"/>
+        <joint name="Joint7" value="0.36"/>
+        <joint name="Joint8" value="-0.17"/>
+        <joint name="Joint9" value="-0.87"/>
+    </group_state>
+    <group_state name="Kiri_Depan" group="badan">
+        <joint name="Joint1" value="-0"/>
+        <joint name="Joint10" value="1.33"/>
+        <joint name="Joint11" value="-0.78"/>
+        <joint name="Joint12" value="1.0"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint14" value="-0"/>
+        <joint name="Joint2" value="0.35"/>
+        <joint name="Joint3" value="-0.35"/>
+        <joint name="Joint4" value="-0.35"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint7" value="0.59"/>
+        <joint name="Joint8" value="-0.33"/>
+        <joint name="Joint9" value="-1.38"/>
+    </group_state>
+    <group_state name="Kiri_Kedepan" group="badan">
+        <joint name="Joint1" value="-0.01"/>
+        <joint name="Joint10" value="1.5"/>
+        <joint name="Joint11" value="-1.03"/>
+        <joint name="Joint12" value="0.8"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint2" value="-0.35"/>
+        <joint name="Joint3" value="0.35"/>
+        <joint name="Joint4" value="0.26"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint7" value="0.35"/>
+        <joint name="Joint8" value="-0.66"/>
+        <joint name="Joint9" value="-1.42"/>
+    </group_state>
+    <group_state name="t_l" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint12" value="0.18"/>
+        <joint name="Joint13" value="0.21"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="0.0725"/>
+        <joint name="Joint6" value="0.15"/>
+        <joint name="Joint7" value="0.1"/>
+        <joint name="Joint8" value="-0.1"/>
+        <joint name="Joint9" value="-0.3"/>
+    </group_state>
+    <group_state name="t_2" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.5669"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint13" value="0.2"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0.05"/>
+        <joint name="Joint4" value="0.05"/>
+        <joint name="Joint5" value="0.18"/>
+        <joint name="Joint6" value="0.15"/>
+        <joint name="Joint7" value="0.1"/>
+        <joint name="Joint8" value="-0.3808"/>
+        <joint name="Joint9" value="-0.3"/>
+    </group_state>
+    <group_state name="jongkok" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="1.4"/>
+        <joint name="Joint11" value="-0.85"/>
+        <joint name="Joint12" value="0.85"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint7" value="0.55"/>
+        <joint name="Joint8" value="-0.55"/>
+        <joint name="Joint9" value="-1.4"/>
+    </group_state>
+    <group_state name="duduk" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="1.95"/>
+        <joint name="Joint11" value="-1.175"/>
+        <joint name="Joint12" value="1.175"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint7" value="0.775"/>
+        <joint name="Joint8" value="-0.775"/>
+        <joint name="Joint9" value="-1.95"/>
+    </group_state>
+    <group_state name="t_3" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.411"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint13" value="-0.15"/>
+        <joint name="Joint14" value="-0.2"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0.05"/>
+        <joint name="Joint4" value="0.05"/>
+        <joint name="Joint5" value="-0.15"/>
+        <joint name="Joint6" value="-0.085"/>
+        <joint name="Joint7" value="-0.045"/>
+        <joint name="Joint8" value="-0.2055"/>
+        <joint name="Joint9" value="-0.115"/>
+    </group_state>
+    <group_state name="t_4" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint13" value="-0.18"/>
+        <joint name="Joint14" value="-0.2"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="-0.05"/>
+        <joint name="Joint4" value="-0.05"/>
+        <joint name="Joint5" value="-0.19"/>
+        <joint name="Joint6" value="-0.185"/>
+        <joint name="Joint7" value="0.22"/>
+        <joint name="Joint8" value="-0.1"/>
+        <joint name="Joint9" value="-0.411"/>
+    </group_state>
+    <group_state name="t_5" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint11" value="-0.1786"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint13" value="0.215"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="-0.05"/>
+        <joint name="Joint4" value="-0.05"/>
+        <joint name="Joint5" value="0.0725"/>
+        <joint name="Joint6" value="0.085"/>
+        <joint name="Joint7" value="0.2077"/>
+        <joint name="Joint8" value="-0.1"/>
+        <joint name="Joint9" value="-0.3822"/>
+    </group_state>
+    <group_state name="angkat_kiri_1" group="badan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0"/>
+        <joint name="Joint11" value="0"/>
+        <joint name="Joint12" value="0"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint7" value="0.89"/>
+        <joint name="Joint8" value="0"/>
+        <joint name="Joint9" value="-0.89"/>
+    </group_state>
+    <group_state name="berdiri" group="fullkiri">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint11" value="0"/>
+        <joint name="Joint13" value="0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint5" value="0"/>
+        <joint name="Joint7" value="0"/>
+        <joint name="Joint9" value="0"/>
+    </group_state>
+    <group_state name="berdiri" group="fullkanan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0"/>
+        <joint name="Joint12" value="0"/>
+        <joint name="Joint14" value="0"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint6" value="0"/>
+        <joint name="Joint8" value="0"/>
+    </group_state>
+    <group_state name="t_l" group="kanan">
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint12" value="0.18"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint6" value="0.15"/>
+        <joint name="Joint8" value="-0.1"/>
+    </group_state>
+    <group_state name="t_l" group="kiri">
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint13" value="0.21"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint5" value="0.0725"/>
+        <joint name="Joint7" value="0.1"/>
+        <joint name="Joint9" value="-0.3"/>
+    </group_state>
+    <group_state name="t_l" group="fullkiri">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint13" value="0.21"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0"/>
+        <joint name="Joint5" value="0.0725"/>
+        <joint name="Joint7" value="0.1"/>
+        <joint name="Joint9" value="-0.3"/>
+    </group_state>
+    <group_state name="t_l" group="fullkanan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint12" value="0.18"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint4" value="0"/>
+        <joint name="Joint6" value="0.15"/>
+        <joint name="Joint8" value="-0.1"/>
+    </group_state>
+    <group_state name="t_2" group="kanan">
+        <joint name="Joint10" value="0.5669"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint4" value="0.05"/>
+        <joint name="Joint6" value="0.15"/>
+        <joint name="Joint8" value="-0.3808"/>
+    </group_state>
+    <group_state name="t_2" group="kiri">
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint13" value="0.2"/>
+        <joint name="Joint3" value="0.05"/>
+        <joint name="Joint5" value="0.18"/>
+        <joint name="Joint7" value="0.1"/>
+        <joint name="Joint9" value="-0.3"/>
+    </group_state>
+    <group_state name="t_2" group="fullkiri">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint13" value="0.2"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0.05"/>
+        <joint name="Joint5" value="0.18"/>
+        <joint name="Joint7" value="0.1"/>
+        <joint name="Joint9" value="-0.3"/>
+    </group_state>
+    <group_state name="t_2" group="fullkanan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.5669"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint4" value="0.05"/>
+        <joint name="Joint6" value="0.15"/>
+        <joint name="Joint8" value="-0.3808"/>
+    </group_state>
+    <group_state name="t_3" group="kanan">
+        <joint name="Joint10" value="0.411"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint14" value="-0.2"/>
+        <joint name="Joint4" value="0.05"/>
+        <joint name="Joint6" value="-0.085"/>
+        <joint name="Joint8" value="-0.2055"/>
+    </group_state>
+    <group_state name="t_3" group="kiri">
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint13" value="-0.15"/>
+        <joint name="Joint3" value="0.05"/>
+        <joint name="Joint5" value="-0.15"/>
+        <joint name="Joint7" value="-0.045"/>
+        <joint name="Joint9" value="-0.115"/>
+    </group_state>
+    <group_state name="t_3" group="fullkiri">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint11" value="-0.2"/>
+        <joint name="Joint13" value="-0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="0.05"/>
+        <joint name="Joint5" value="-0.15"/>
+        <joint name="Joint7" value="-0.045"/>
+        <joint name="Joint9" value="-0.115"/>
+    </group_state>
+    <group_state name="t_3" group="fullkanan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.411"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint14" value="-0.2"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint4" value="0.05"/>
+        <joint name="Joint6" value="-0.085"/>
+        <joint name="Joint8" value="-0.2055"/>
+    </group_state>
+    <group_state name="t_5" group="kanan">
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint4" value="-0.05"/>
+        <joint name="Joint6" value="0.085"/>
+        <joint name="Joint8" value="-0.1"/>
+    </group_state>
+    <group_state name="t_5" group="kiri">
+        <joint name="Joint11" value="-0.1786"/>
+        <joint name="Joint13" value="0.215"/>
+        <joint name="Joint3" value="-0.05"/>
+        <joint name="Joint5" value="0.0725"/>
+        <joint name="Joint7" value="0.2077"/>
+        <joint name="Joint9" value="-0.3822"/>
+    </group_state>
+    <group_state name="t_5" group="fullkiri">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint11" value="-0.1786"/>
+        <joint name="Joint13" value="0.215"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint3" value="-0.05"/>
+        <joint name="Joint5" value="0.0725"/>
+        <joint name="Joint7" value="0.2077"/>
+        <joint name="Joint9" value="-0.3822"/>
+    </group_state>
+    <group_state name="t_5" group="fullkanan">
+        <joint name="Joint1" value="0"/>
+        <joint name="Joint10" value="0.3"/>
+        <joint name="Joint12" value="0.2"/>
+        <joint name="Joint14" value="0.15"/>
+        <joint name="Joint2" value="0"/>
+        <joint name="Joint4" value="-0.05"/>
+        <joint name="Joint6" value="0.085"/>
+        <joint name="Joint8" value="-0.1"/>
+    </group_state>
+    <!--END EFFECTOR: Purpose: Represent information about an end effector.-->
+    <end_effector name="kanan" parent_link="R_Link5" group="kanan"/>
+    <end_effector name="kiri" parent_link="L_Link5" group="kiri"/>
+    <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
+    <virtual_joint name="base_link" type="fixed" parent_frame="world" child_link="Link1"/>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <disable_collisions link1="L_Link" link2="L_Link1" reason="Adjacent"/>
+    <disable_collisions link1="L_Link" link2="Link2" reason="Never"/>
+    <disable_collisions link1="L_Link" link2="Link3" reason="Adjacent"/>
+    <disable_collisions link1="L_Link" link2="R_Link" reason="Never"/>
+    <disable_collisions link1="L_Link1" link2="L_Link2" reason="Adjacent"/>
+    <disable_collisions link1="L_Link1" link2="Link2" reason="Never"/>
+    <disable_collisions link1="L_Link2" link2="L_Link3" reason="Adjacent"/>
+    <disable_collisions link1="L_Link3" link2="L_Link4" reason="Adjacent"/>
+    <disable_collisions link1="L_Link4" link2="L_Link5" reason="Adjacent"/>
+    <disable_collisions link1="Link1" link2="Link2" reason="Adjacent"/>
+    <disable_collisions link1="Link2" link2="Link3" reason="Adjacent"/>
+    <disable_collisions link1="Link2" link2="R_Link" reason="Never"/>
+    <disable_collisions link1="Link2" link2="R_Link1" reason="Never"/>
+    <disable_collisions link1="Link3" link2="R_Link" reason="Adjacent"/>
+    <disable_collisions link1="R_Link" link2="R_Link1" reason="Adjacent"/>
+    <disable_collisions link1="R_Link1" link2="R_Link2" reason="Adjacent"/>
+    <disable_collisions link1="R_Link2" link2="R_Link3" reason="Adjacent"/>
+    <disable_collisions link1="R_Link3" link2="R_Link4" reason="Adjacent"/>
+    <disable_collisions link1="R_Link4" link2="R_Link5" reason="Adjacent"/>
+</robot>
